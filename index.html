@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PH-TUBE</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style>
+    .active{
+        background:#FF1F3D;
+        color:white
+        
+    }
+</style>
+</head>
+
+<body>
+    <header>
+        <nav class="flex w-11/12 mx-auto justify-between  p-5 border-b-1 border-[#17171720]">
+            <div class="icon">
+                <img class="w-[120px]" src="assets/Logo.png" alt="">
+            </div>
+            <div >
+
+                <label class="input">
+                    <svg class="h-[1em] opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></g></svg>
+                    <input id="search-input" type="search" required placeholder="Search"/>
+                  </label>
+
+            </div>
+            <div>
+
+                <button class="btn bg-red-500 text-white">Sort by view</button>
+
+            </div>
+        </nav> 
+    </header>
+
+    <nav id="category-container" class="flex justify-center gap-5 py-3">
+        <div>
+
+            <button id="btn-all" onclick="loadVideos()" class="btn btn-sm ">All</button>
+
+        </div>
+        
+
+        
+    </nav>
+
+    <section class="text-center py-10 hidden" id="loader">
+        <span class="loading loading-dots loading-xl"></span>
+    </section>
+
+    <section class="grid grid-cols-4 gap-4 w-11/12 mx-auto" id="video-container">
+
+        <div class="flex col-span-full text-center justify-center items-center flex-col py-20">
+            <img class="w-[120px]" src="assets/Icon.png" alt="">
+            <h2 class="text-2xl font-bold">Oops!! Sorry, There is no content here</h2>
+        </div>
+       
+    </section>
+
+    <!-- Open the modal using ID.showModal() method -->
+<!-- <button class="btn" onclick="my_modal_1.showModal()">open modal</button> -->
+<dialog id="video_details" class="modal">
+  <div class="modal-box">
+    <div id="details-container">
+
+    </div>
+    <div class="modal-action">
+      <form method="dialog">
+        <!-- if there is a button in form, it will close the modal -->
+        <button class="btn">Close</button>
+      </form>
+    </div>
+  </div>
+</dialog>
+
+
+    
+    <script src="script/index.js"></script>
+</body>
+</html>
